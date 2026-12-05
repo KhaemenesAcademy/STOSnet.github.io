@@ -1,0 +1,77 @@
+{
+  "schema": "stosnet.er04.publication-intent.v1",
+  "date": "2026-12-05",
+  "mode": "design-only-no-live-publication",
+  "gateway": {
+    "production_gateway": "127.0.0.1:9844",
+    "generic_proxy_allowed": false,
+    "lan_bind_authorized": false
+  },
+  "route_classes": {
+    "A_PUBLIC_INFORMATIONAL": {
+      "guest_visible": true,
+      "authentication_required": false,
+      "mutation_allowed": false
+    },
+    "B_AUTHENTICATED_APPLICATION": {
+      "guest_visible": true,
+      "authentication_required": true,
+      "independent_stos_authorization_required": true
+    },
+    "C_OWNER_ADMIN": {
+      "guest_visible": false,
+      "publishable_by_local_portal": false
+    },
+    "D_NATIVE_PRIVATE": {
+      "guest_visible": false,
+      "publishable_by_local_portal": false
+    },
+    "E_FORBIDDEN_UNTIL_SEPARATE_REVIEW": {
+      "default_for_unclassified_route": true,
+      "decision": "deny"
+    }
+  },
+  "portal": {
+    "authority": false,
+    "may_mint_stos_session": false,
+    "may_enroll_stosnet_device": false,
+    "may_grant_t03": false,
+    "may_expose_router_admin": false,
+    "may_proxy_arbitrary_destination": false,
+    "may_store_bearer_tokens_in_localstorage": false
+  },
+  "required_publication_entry_fields": [
+    "publication_id",
+    "purpose",
+    "route_class",
+    "exact_local_service_identifier",
+    "allowed_methods",
+    "max_request_size",
+    "audience",
+    "authentication_requirement",
+    "authorization_policy_identifier",
+    "origin_policy",
+    "csrf_requirement",
+    "response_data_classification",
+    "adapter_identity_revision",
+    "review_or_expiry",
+    "operator_approval_reference"
+  ],
+  "failure_policy": {
+    "unknown_route": "deny",
+    "missing_authority": "deny",
+    "missing_policy": "deny",
+    "missing_origin_or_csrf_for_mutation": "deny",
+    "missing_or_stale_revocation": "deny",
+    "raw_gateway_fallback": false,
+    "wan_restore_widens_publication": false
+  },
+  "status": {
+    "contract": "defined",
+    "implementation": "hold",
+    "live_listener": false,
+    "live_proxy": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
