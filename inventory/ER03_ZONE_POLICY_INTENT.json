@@ -1,0 +1,61 @@
+{
+  "schema": "stosnet.er03.zone-policy.intent.v1",
+  "date": "2026-12-05",
+  "mode": "design-only-no-live-enforcement",
+  "zones": [
+    "OWNER_ADMIN",
+    "STOS_SERVICES",
+    "EMERGENCY_GUEST",
+    "INFRASTRUCTURE",
+    "PEER_TRANSIT",
+    "WAN_UNTRUSTED"
+  ],
+  "authority_invariants": {
+    "network_membership_is_stos_authority": false,
+    "dhcp_lease_is_identity": false,
+    "dns_resolution_is_authorization": false,
+    "captive_portal_is_stos_authentication": false,
+    "peer_route_is_user_authority": false,
+    "wan_presence_changes_authority": false,
+    "gateway_loopback_requirement_preserved": true
+  },
+  "flows": [
+    {"source":"EMERGENCY_GUEST","destination":"LOCAL_DHCP","intent":"allow-bootstrap-only"},
+    {"source":"EMERGENCY_GUEST","destination":"LOCAL_PROTECTED_DNS","intent":"allow"},
+    {"source":"EMERGENCY_GUEST","destination":"PUBLISHED_STOS_FRONT","intent":"explicit-allowlist-only"},
+    {"source":"EMERGENCY_GUEST","destination":"OWNER_ADMIN","intent":"deny"},
+    {"source":"EMERGENCY_GUEST","destination":"INFRASTRUCTURE_MANAGEMENT","intent":"deny"},
+    {"source":"EMERGENCY_GUEST","destination":"OTHER_GUEST_CLIENTS","intent":"deny-by-default"},
+    {"source":"OWNER_ADMIN","destination":"INFRASTRUCTURE_MANAGEMENT","intent":"explicit-allowlist"},
+    {"source":"OWNER_ADMIN","destination":"STOS_SERVICE_ADMINISTRATION","intent":"explicit-allowlist-plus-app-auth"},
+    {"source":"STOS_SERVICES","destination":"INFRASTRUCTURE","intent":"deny-by-default-explicit-dependencies-only"},
+    {"source":"STOS_SERVICES","destination":"WAN_UNTRUSTED","intent":"deny-by-default"},
+    {"source":"WAN_UNTRUSTED","destination":"LOCAL_MANAGEMENT","intent":"deny"},
+    {"source":"WAN_UNTRUSTED","destination":"PUBLISHED_STOS_FRONT","intent":"deny-by-default"},
+    {"source":"PEER_TRANSIT","destination":"OWNER_ADMIN","intent":"deny"},
+    {"source":"PEER_TRANSIT","destination":"PUBLISHED_STOS_FRONT","intent":"deny-until-federation-policy"}
+  ],
+  "wan_loss_invariants": [
+    "local-dhcp-remains-available-if-powered",
+    "protected-local-dns-remains-available-if-powered",
+    "trust-zones-unchanged",
+    "stos-authentication-remains-required",
+    "no-emergency-authority-bypass",
+    "no-listener-broadening",
+    "no-public-dns-replacement-of-protected-local-records"
+  ],
+  "wan_restore_invariants": [
+    "no-automatic-inbound-rule",
+    "no-automatic-service-publication",
+    "no-authority-upgrade",
+    "protected-local-dns-precedence-preserved",
+    "peer-routes-follow-explicit-policy"
+  ],
+  "status": {
+    "contract": "defined",
+    "implementation": "hold",
+    "live_network_change": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
