@@ -1,0 +1,60 @@
+{
+  "schema": "stosnet.zero-wan.static-inventory.v1",
+  "date": "2026-12-05",
+  "mode": "read-only-repository-inventory",
+  "runtime_changed": false,
+  "network_changed": false,
+  "power_hardware_activated": false,
+  "stosnet_commissioned": false,
+  "t03_commissioned": false,
+  "present_source_boundaries": {
+    "route_decision": {
+      "path": "src/stosnet_boundary.c",
+      "blob_sha": "30ef714a3b23ed52c847cb1e8247405dc5f77c73",
+      "classification": "fail-closed-policy-boundary"
+    },
+    "transport_evidence": {
+      "path": "src/stosnet_transport_v4.c",
+      "blob_sha": "10899acea831f7573fa3f149b37b4db2e5e42d58",
+      "classification": "source-contract-not-authenticator"
+    },
+    "tls_evidence": {
+      "path": "src/stosnet_tls_v5.c",
+      "blob_sha": "b30ae597850e6a23ddad49ed832a56a166ba66f7",
+      "classification": "source-contract-not-tls-stack"
+    },
+    "listener_gate": {
+      "path": "src/stosnet_listener_v6.c",
+      "blob_sha": "a725634b901c46dd34e07ce4ddab41d5e04a2e87",
+      "classification": "fail-closed-config-gate"
+    },
+    "darwin_v7": {
+      "path": "darwin/stosnet_v7_loopback_listener.m",
+      "blob_sha": "14a8ebed68e32d750bace757b0f0a9bfef9063bf",
+      "classification": "source-only-loopback-test-candidate"
+    }
+  },
+  "not_implemented_in_inspected_stosnet_tree": [
+    "dhcp-service",
+    "local-authoritative-dns",
+    "mdns-or-bonjour-discovery",
+    "wifi-ap-control",
+    "vlan-or-guest-segmentation-controller",
+    "firewall-controller",
+    "zero-wan-route-advertisement",
+    "peer-routing-federation",
+    "power-telemetry",
+    "load-shedding-controller"
+  ],
+  "spnm": {
+    "repository": "KhaemenesAcademy/Stos-Private-Network-Manager.github.io",
+    "classification": "separate-optional-private-network-scaffold-not-zero-wan-stos-authority",
+    "runtime_changed": false
+  },
+  "status": {
+    "er02_static_inventory": "complete",
+    "zero_wan_implementation": "hold",
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
