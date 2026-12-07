@@ -1,0 +1,52 @@
+{
+  "schema": "stosnet.er08.interface-requirements.v1",
+  "date": "2026-12-07",
+  "mode": "static-requirements-no-selection",
+  "components": [
+    "router-ap",
+    "dhcp",
+    "dns",
+    "discovery",
+    "captive-portal",
+    "stos-host",
+    "storage",
+    "stosnet",
+    "publication-front",
+    "power-storage",
+    "solar-controller",
+    "wind-controller",
+    "power-telemetry",
+    "load-shedding",
+    "recovery",
+    "optional-wan",
+    "cellular-satellite",
+    "peer-transit",
+    "operator-workflow",
+    "rollback"
+  ],
+  "candidate_lifecycle": [
+    "UNKNOWN",
+    "DOCUMENTED_CAPABILITY",
+    "SYNTHETICALLY_VALIDATED",
+    "ISOLATED_TEST_PASS",
+    "OWNER_APPROVED_FOR_COMMISSIONING_REVIEW",
+    "COMMISSIONED"
+  ],
+  "global_invariants": {
+    "gateway_loopback_preserved": true,
+    "network_membership_is_authority": false,
+    "power_state_is_authority": false,
+    "generic_gateway_proxy_allowed": false,
+    "wan_required_for_local_authority": false,
+    "uncommissioned_service_may_start_due_to_criticality": false,
+    "t03_changed_by_er08": false
+  },
+  "current_status": {
+    "requirements_matrix": "defined",
+    "hardware_selected": false,
+    "live_test": false,
+    "power_hardware_activated": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
