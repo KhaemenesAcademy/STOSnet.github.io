@@ -2,7 +2,8 @@
 
 | Date | Type | Entry | Status |
 | --- | --- | --- | --- |
-| 2026-12-07 | design / power policy | ER-05 emergency service criticality and power tiers | Defined · implementation HOLD |
+| 2026-12-07 | design / recovery policy | ER-06 deterministic power-loss recovery and startup dependencies | Defined · implementation HOLD |
+| 2026-12-07 | design / power policy | ER-05 emergency service criticality and power tiers | Merged · implementation HOLD |
 | 2026-12-05 | design / security boundary | ER-04 zero-WAN service publication and local portal boundary | Merged · implementation HOLD |
 | 2026-12-05 | design / decision | ER-03 offline naming and segmentation contract | Merged · implementation HOLD |
 | 2026-12-05 | audit / decision | ER-02 zero-WAN infrastructure inventory | Merged · implementation HOLD |
