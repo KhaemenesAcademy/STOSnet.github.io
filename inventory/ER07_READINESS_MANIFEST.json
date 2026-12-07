@@ -1,0 +1,52 @@
+{
+  "schema": "stosnet.er07.emergency-readiness-manifest.v1",
+  "date": "2026-12-07",
+  "mode": "consolidated-readiness-no-commissioning",
+  "completed_design_bubbles": [
+    "ER-01-emergency-offgrid-profile",
+    "ER-02-zero-wan-inventory",
+    "ER-03-offline-naming-segmentation",
+    "ER-04-local-service-publication",
+    "ER-05-emergency-power-tiers",
+    "ER-06-power-loss-recovery"
+  ],
+  "preserved_invariants": [
+    "gateway-127.0.0.1-9844-loopback",
+    "no-generic-gateway-proxy",
+    "network-membership-not-authority",
+    "browser-localstorage-not-authority",
+    "default-deny-publication",
+    "revocation-policy-storage-integrity-required",
+    "power-scarcity-does-not-weaken-security",
+    "recovery-revalidates-authority",
+    "uncommissioned-service-remains-unavailable"
+  ],
+  "future_stages": [
+    "A-static-hardware-software-inventory",
+    "B-isolated-synthetic-configuration-proof",
+    "C-owner-approved-isolated-network-test",
+    "D-power-measurement",
+    "E-recovery-exercise",
+    "F-commissioning-review"
+  ],
+  "stop_conditions": [
+    "unexpected-listener",
+    "unexpected-gateway-bind",
+    "unapproved-route-publication",
+    "missing-durable-authority",
+    "stale-revocation",
+    "identity-policy-revision-mismatch",
+    "unknown-service-revision",
+    "guest-admin-native-private-exposure",
+    "unapproved-wan-publication",
+    "unknown-rollback"
+  ],
+  "status": {
+    "planning_baseline": "consolidated",
+    "implementation_cutover": false,
+    "live_network_change": false,
+    "power_hardware_activation": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
