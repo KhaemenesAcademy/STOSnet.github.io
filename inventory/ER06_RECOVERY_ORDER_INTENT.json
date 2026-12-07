@@ -1,0 +1,55 @@
+{
+  "schema": "stosnet.er06.recovery-order-intent.v1",
+  "date": "2026-12-07",
+  "mode": "design-only-no-service-control",
+  "phases": [
+    "R0_ELECTRICAL_HARDWARE_STABILITY",
+    "R1_LOCAL_NETWORK_FOUNDATION",
+    "R2_DURABLE_STATE_INTEGRITY",
+    "R3_IDENTITY_POLICY_REVOCATION",
+    "R4_NATIVE_PRIVATE_DEPENDENCIES",
+    "R5_STOSNET_TRANSPORT_ELIGIBILITY",
+    "R6_LOCAL_PUBLICATION_FRONT",
+    "R7_ESSENTIAL_APPLICATION_SERVICES",
+    "R8_STANDARD_OPTIONAL_SERVICES",
+    "R9_OPTIONAL_UPLINK_PEER_ASSISTANCE"
+  ],
+  "phase_states": [
+    "NOT_STARTED",
+    "CHECKING",
+    "READY",
+    "HOLD",
+    "FAILED_CLOSED"
+  ],
+  "invariants": {
+    "power_restore_is_authority_restore": false,
+    "network_ready_is_identity": false,
+    "transport_ready_is_application_auth": false,
+    "wan_ready_widens_publication": false,
+    "restart_restores_revoked_session": false,
+    "restart_promotes_uncommissioned_service": false,
+    "gateway_loopback_requirement_preserved": true,
+    "t03_state_changed_by_recovery": false
+  },
+  "unexpected_state_fail_closed": [
+    "unexpected-listener",
+    "gateway-bind-change",
+    "unapproved-published-route",
+    "unknown-service-revision",
+    "unexpected-admin-exposure",
+    "missing-durable-authority",
+    "conflicting-generation-or-revision",
+    "stale-revocation",
+    "unauthorized-peer-route"
+  ],
+  "automation": {
+    "implemented": false,
+    "service_control_authorized": false,
+    "reboot_test_performed": false
+  },
+  "status": {
+    "contract": "defined",
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
