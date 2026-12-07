@@ -2,7 +2,8 @@
 
 | Date | Type | Entry | Status |
 | --- | --- | --- | --- |
-| 2026-12-07 | consolidation / operator boundary | ER-07 emergency node readiness manifest and operator runbook boundary | Defined · implementation HOLD |
+| 2026-12-07 | interface requirements / planning | ER-08 candidate hardware/software interface requirements matrix | Defined · implementation HOLD |
+| 2026-12-07 | consolidation / operator boundary | ER-07 emergency node readiness manifest and operator runbook boundary | Merged · implementation HOLD |
 | 2026-12-07 | design / recovery policy | ER-06 deterministic power-loss recovery and startup dependencies | Merged · implementation HOLD |
 | 2026-12-07 | design / power policy | ER-05 emergency service criticality and power tiers | Merged · implementation HOLD |
 | 2026-12-05 | design / security boundary | ER-04 zero-WAN service publication and local portal boundary | Merged · implementation HOLD |
