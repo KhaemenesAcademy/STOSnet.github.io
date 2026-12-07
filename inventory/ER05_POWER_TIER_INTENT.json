@@ -1,0 +1,52 @@
+{
+  "schema": "stosnet.er05.power-tier-intent.v1",
+  "date": "2026-12-07",
+  "mode": "design-only-no-power-control",
+  "power_states": [
+    "PWR-NORMAL",
+    "PWR-CONSERVE",
+    "PWR-CRITICAL",
+    "PWR-RECOVERY",
+    "PWR-SHUTDOWN"
+  ],
+  "service_tiers": {
+    "0": "safety-authority-integrity",
+    "1": "core-local-network-entry",
+    "2": "essential-community-services",
+    "3": "standard-productivity-services",
+    "4": "high-cost-optional-services",
+    "5": "external-uplinks-peer-assistance"
+  },
+  "invariants": {
+    "power_state_is_identity": false,
+    "power_state_is_authorization": false,
+    "low_power_may_disable_revocation": false,
+    "low_power_may_broaden_listener": false,
+    "low_power_may_promote_uncommissioned_service": false,
+    "low_power_may_change_t03_state": false,
+    "browser_storage_becomes_authority_offline": false,
+    "network_membership_becomes_authority_offline": false
+  },
+  "degradation_order": [
+    "pause-tier-4",
+    "reduce-tier-3",
+    "reduce-tier-2-to-approved-essential-subset",
+    "duty-cycle-or-disable-tier-5-as-policy-allows",
+    "preserve-tier-1-while-safe",
+    "preserve-tier-0-integrity",
+    "deny-protected-operations-and-safe-shutdown-if-tier-0-cannot-be-preserved"
+  ],
+  "measurement_status": "not-performed",
+  "thresholds": "unassigned-until-measured",
+  "automation": {
+    "implemented": false,
+    "telemetry_authoritative": false
+  },
+  "status": {
+    "contract": "defined",
+    "renewable_hardware_activated": false,
+    "live_service_changes": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
