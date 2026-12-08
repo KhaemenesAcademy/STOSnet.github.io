@@ -1,0 +1,60 @@
+{
+  "schema": "stosnet.er10.evidence-ingestion-redaction.v1",
+  "date": "2026-12-07",
+  "mode": "static-procedure-no-live-ingestion",
+  "source_types": {
+    "owner_statement": "OWNER_REPORTED",
+    "hardware_label_or_photo": "LABEL_VERIFIED",
+    "manufacturer_manual": "MANUAL_VERIFIED",
+    "local_system_output": "LOCAL_SYSTEM_VERIFIED",
+    "redacted_config_export": "CONFIG_EXPORT_VERIFIED",
+    "instrumented_measurement": "MEASURED",
+    "isolated_behavioral_test": "ISOLATED_TEST_PASS"
+  },
+  "prohibited_repository_fields": [
+    "passwords",
+    "private_keys",
+    "bearer_or_api_tokens",
+    "recovery_codes",
+    "unnecessary_account_ids",
+    "full_serial_numbers",
+    "mac_addresses",
+    "imei_imsi_esim_sim_identifiers",
+    "wifi_passwords",
+    "private_family_or_learner_data",
+    "precise_home_address",
+    "gps_coordinates",
+    "credential_bearing_qr_or_barcodes",
+    "cookies_or_session_identifiers"
+  ],
+  "workflow": [
+    "assign-owner-alias",
+    "classify-source",
+    "identify-prohibited-data",
+    "extract-minimum-engineering-fact",
+    "redact-before-repository-use",
+    "review-metadata",
+    "create-one-claim-per-ledger-row",
+    "preserve-source-distinction",
+    "independent-pre-merge-review"
+  ],
+  "reject_if": [
+    "secret-not-safely-removed",
+    "unique-sensitive-identifier-remains",
+    "unnecessary-location-metadata-remains",
+    "source-claim-relationship-unclear",
+    "redaction-reversible",
+    "claim-exceeds-source-evidence-ceiling",
+    "claim-implies-unproven-commissioning",
+    "private-family-or-learner-data-present"
+  ],
+  "status": {
+    "procedure_defined": true,
+    "owner_evidence_ingested": false,
+    "raw_private_evidence_committed": false,
+    "hardware_activated": false,
+    "live_network_change": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}

@@ -2,7 +2,8 @@
 
 | Date | Type | Entry | Status |
 | --- | --- | --- | --- |
-| 2026-12-07 | inventory framework / evidence hygiene | ER-09 owner-fillable hardware inventory and evidence ledger | Defined · evidence population HOLD |
+| 2026-12-07 | evidence hygiene / privacy | ER-10 evidence ingestion and redaction procedure | Defined · live ingestion HOLD |
+| 2026-12-07 | inventory framework / evidence hygiene | ER-09 owner-fillable hardware inventory and evidence ledger | Merged · evidence population HOLD |
 | 2026-12-07 | interface requirements / planning | ER-08 candidate hardware/software interface requirements matrix | Merged · implementation HOLD |
 | 2026-12-07 | consolidation / operator boundary | ER-07 emergency node readiness manifest and operator runbook boundary | Merged · implementation HOLD |
 | 2026-12-07 | design / recovery policy | ER-06 deterministic power-loss recovery and startup dependencies | Merged · implementation HOLD |
