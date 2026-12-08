@@ -1,0 +1,47 @@
+{
+  "schema": "stosnet.er09.hardware-inventory-ledger.v1",
+  "date": "2026-12-07",
+  "mode": "owner-fillable-static-inventory",
+  "privacy": {
+    "store_passwords": false,
+    "store_private_keys": false,
+    "store_tokens": false,
+    "store_account_ids": false,
+    "store_full_serial_numbers": false,
+    "store_mac_addresses": false,
+    "store_cellular_unique_identifiers": false,
+    "store_wifi_passwords": false,
+    "store_precise_home_address": false,
+    "use_owner_assigned_aliases": true
+  },
+  "evidence_states": [
+    "UNKNOWN",
+    "OWNER_REPORTED",
+    "LABEL_VERIFIED",
+    "MANUAL_VERIFIED",
+    "LOCAL_SYSTEM_VERIFIED",
+    "CONFIG_EXPORT_VERIFIED",
+    "MEASURED",
+    "ISOLATED_TEST_PASS"
+  ],
+  "component_categories": [
+    "router-ap",
+    "stos-host",
+    "battery",
+    "solar-controller-array",
+    "wind-controller-turbine",
+    "inverter-dc-distribution",
+    "switch-wired-network",
+    "optional-uplink",
+    "measurement-instrument"
+  ],
+  "records": [],
+  "status": {
+    "template_defined": true,
+    "owner_inventory_populated": false,
+    "power_hardware_activated": false,
+    "live_network_change": false,
+    "stosnet_commissioning": "hold",
+    "t03_commissioning": "hold"
+  }
+}
